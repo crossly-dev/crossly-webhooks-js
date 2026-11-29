@@ -1,7 +1,7 @@
 {
   "name": "crossly-webhooks-js",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One-line Crossly webhook receivers for Express, Fastify, Hono, Next.js and Koa.",
   "type": "module",
   "workspaces": [

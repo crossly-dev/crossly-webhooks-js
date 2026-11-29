@@ -93,7 +93,7 @@ jobs:
               echo "$name@$version is already on npm; skipping"
               continue
             fi
-            npm publish "$tgz" --provenance --access public
+            npm publish "./$tgz" --provenance --access public
           done
 
   github-release:
