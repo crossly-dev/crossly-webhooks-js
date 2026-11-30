@@ -124,6 +124,8 @@ gh attestation verify crossly-express-0.1.0.tgz -R crossly-dev/crossly-webhooks-
 
 ## Links
 
+- [Create a free Crossly account](https://crossly.net/register)
+- [All Crossly developer tools](https://github.com/crossly-dev)
 - [Webhooks guide and event catalog](https://crossly.net/docs/api-webhooks)
 - [`@crossly/sdk`](https://github.com/crossly-dev/crossly-sdk), the TypeScript SDK (`verifyWebhook` lives there)
 - [`create-crossly-app`](https://github.com/crossly-dev/create-crossly-app), starter projects including webhook receivers
