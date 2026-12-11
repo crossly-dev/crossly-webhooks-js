@@ -39,7 +39,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@crossly/sdk": "^0.2.0"
+    "@crossly/sdk": "^0.3.8"
   },
   "keywords": [
     "crossly",
