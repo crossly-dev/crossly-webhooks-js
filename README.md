@@ -19,9 +19,31 @@
 
 ### Install
 
-```sh
-npm install @crossly/express      # or @crossly/fastify, @crossly/hono, @crossly/next, @crossly/koa
-```
+> **These adapters are not on npm yet.** `@crossly/express`, `@crossly/fastify`, `@crossly/hono` and `@crossly/koa`
+> are not published, so `npm install @crossly/express` returns a 404 today. `@crossly/next` is a different, already
+> published package ([`crossly-next`](https://github.com/crossly-dev/crossly-next)), not this adapter. Until the
+> adapters are published, install the tarball attached to the [v0.1.0 release](https://github.com/crossly-dev/crossly-webhooks-js/releases/tag/v0.1.0)
+> (`@crossly/sdk` is pulled from npm as usual):
+>
+> ```sh
+> npm install https://github.com/crossly-dev/crossly-webhooks-js/releases/download/v0.1.0/crossly-express-0.1.0.tgz
+> # or crossly-fastify-0.1.0.tgz, crossly-hono-0.1.0.tgz, crossly-koa-0.1.0.tgz
+> ```
+>
+> The tarball keeps the package name, so the code below imports `@crossly/express` as written. For the Next.js
+> adapter, install it under an alias so it cannot clash with the published `@crossly/next`, and import that alias:
+>
+> ```sh
+> npm install crossly-webhooks-next@https://github.com/crossly-dev/crossly-webhooks-js/releases/download/v0.1.0/crossly-next-0.1.0.tgz
+> ```
+>
+> ```ts
+> import { crosslyWebhookHandler } from 'crossly-webhooks-next';
+> ```
+>
+> You can also skip the adapters and call `verifyWebhook(rawBody, signatureHeader, secret)` from
+> [`@crossly/sdk`](https://github.com/crossly-dev/crossly-sdk), which is on npm (`npm install @crossly/sdk`), on the
+> raw request bytes yourself.
 
 ### First working example (Express)
 
@@ -61,7 +83,7 @@ app.use(express.json()); // the rest of your app
 app.listen(3000);
 ```
 
-Register the endpoint in **Settings → API & webhooks → Webhooks** (or `POST /v1/webhooks`), copy the signing secret
+Register the endpoint in **Settings → API & developers → Webhooks** (or `POST /v1/webhooks`), copy the signing secret
 (shown once), and press **Send test**. While building locally, `crossly dev --forward http://localhost:3000/webhooks/crossly`
 forwards live events to your machine without a tunnel.
 
@@ -128,8 +150,8 @@ The event types and the verify logic live once in [`shared/`](https://github.com
 
 ## Verifying what you install
 
-Releases are built by [`release.yml`](https://github.com/crossly-dev/crossly-webhooks-js/blob/main/.github/workflows/release.yml) and published with npm provenance. Each GitHub
-Release attaches the exact tarballs with a signed build attestation:
+Releases are built by [`release.yml`](https://github.com/crossly-dev/crossly-webhooks-js/blob/main/.github/workflows/release.yml) and set up to publish with npm provenance once the packages are on npm. Each GitHub
+Release attaches the exact tarballs with a signed build attestation, which you can verify today:
 
 ```sh
 gh release download v0.1.0 -R crossly-dev/crossly-webhooks-js
