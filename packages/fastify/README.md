@@ -7,8 +7,11 @@
 Receive [Crossly](https://crossly.net) webhooks in Fastify 4 or 5: a raw-body route, a typed event, `400` on a bad
 signature.
 
+> **Not on npm yet.** `npm install @crossly/fastify` returns a 404 today. Until the package is published, install the tarball
+> from the [v0.1.0 release](https://github.com/crossly-dev/crossly-webhooks-js/releases/tag/v0.1.0):
+
 ```sh
-npm install @crossly/fastify
+npm install https://github.com/crossly-dev/crossly-webhooks-js/releases/download/v0.1.0/crossly-fastify-0.1.0.tgz
 ```
 
 ```ts
