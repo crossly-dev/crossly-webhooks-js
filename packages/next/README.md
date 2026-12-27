@@ -6,9 +6,16 @@
 
 Receive [Crossly](https://crossly.net) webhooks in a Next.js App Router route handler, on the Node.js or Edge runtime.
 
+> **Not on npm yet.** The name `@crossly/next` on npm is a different, published package
+> ([`crossly-next`](https://github.com/crossly-dev/crossly-next)), so `npm install @crossly/next` does not install this
+> adapter. Until it is published (and named), install the tarball from the
+> [v0.1.0 release](https://github.com/crossly-dev/crossly-webhooks-js/releases/tag/v0.1.0) under an alias:
+
 ```sh
-npm install @crossly/next
+npm install crossly-webhooks-next@https://github.com/crossly-dev/crossly-webhooks-js/releases/download/v0.1.0/crossly-next-0.1.0.tgz
 ```
+
+and import from `crossly-webhooks-next` instead of `@crossly/next`.
 
 ```ts
 // app/api/webhooks/crossly/route.ts
