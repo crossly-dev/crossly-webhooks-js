@@ -1,8 +1,8 @@
 /**
- * @crossly/next — a Crossly webhook receiver as a Next.js App Router route handler.
+ * @crossly/nextjs — a Crossly webhook receiver as a Next.js App Router route handler.
  *
  *   // app/api/webhooks/crossly/route.ts
- *   import { crosslyWebhookHandler } from '@crossly/next';
+ *   import { crosslyWebhookHandler } from '@crossly/nextjs';
  *
  *   export const POST = crosslyWebhookHandler({
  *     secret: () => process.env.CROSSLY_WEBHOOK_SECRET,

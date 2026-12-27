@@ -1,6 +1,6 @@
 {
-  "name": "@crossly/next",
-  "version": "0.1.0",
+  "name": "@crossly/nextjs",
+  "version": "0.1.2",
   "description": "Verify Crossly webhooks in a Next.js App Router route handler in one line (Node and Edge runtimes): typed events, 400 on a bad signature.",
   "type": "module",
   "main": "./dist/index.js",
@@ -27,7 +27,7 @@
   },
   "license": "MIT",
   "author": "Crossly <noreply@crossly.net>",
-  "homepage": "https://crossly.net/docs/api-webhooks",
+  "homepage": "https://crossly.net/docs",
   "bugs": {
     "url": "https://github.com/crossly-dev/crossly-webhooks-js/issues"
   },
@@ -39,7 +39,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@crossly/sdk": "^0.2.0"
+    "@crossly/sdk": ">=0.2.0 <1"
   },
   "keywords": [
     "crossly",

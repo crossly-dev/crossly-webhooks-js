@@ -6,7 +6,7 @@ const URL_ = 'https://shop.example/api/webhooks/crossly';
 const signed = (body = sampleBody) =>
   new Request(URL_, { method: 'POST', headers: { 'content-type': 'application/json', 'crossly-signature': sign(body) }, body });
 
-describe('@crossly/next: shared conformance vectors', () => {
+describe('@crossly/nextjs: shared conformance vectors', () => {
   it(`covers all ${vectors.length} vectors (${rejected.length} must be rejected)`, () => {
     expect(vectors.length).toBeGreaterThanOrEqual(16);
     expect(rejected.length).toBeGreaterThanOrEqual(10);
@@ -31,7 +31,7 @@ describe('@crossly/next: shared conformance vectors', () => {
   });
 });
 
-describe('@crossly/next: behaviour', () => {
+describe('@crossly/nextjs: behaviour', () => {
   it('reads the secret lazily, so a missing env var at build time is not fatal', async () => {
     let env: string | undefined;
     const POST = crosslyWebhookHandler({ secret: () => env, onEvent: () => {} });

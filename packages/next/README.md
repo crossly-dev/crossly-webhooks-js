@@ -1,25 +1,18 @@
-# @crossly/next
+# @crossly/nextjs
 
-[![npm](https://img.shields.io/npm/v/@crossly/next.svg)](https://www.npmjs.com/package/@crossly/next)
+[![npm](https://img.shields.io/npm/v/@crossly/nextjs.svg)](https://www.npmjs.com/package/@crossly/nextjs)
 [![ci](https://github.com/crossly-dev/crossly-webhooks-js/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-webhooks-js/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Receive [Crossly](https://crossly.net) webhooks in a Next.js App Router route handler, on the Node.js or Edge runtime.
 
-> **Not on npm yet.** The name `@crossly/next` on npm is a different, published package
-> ([`crossly-next`](https://github.com/crossly-dev/crossly-next)), so `npm install @crossly/next` does not install this
-> adapter. Until it is published (and named), install the tarball from the
-> [v0.1.0 release](https://github.com/crossly-dev/crossly-webhooks-js/releases/tag/v0.1.0) under an alias:
-
 ```sh
-npm install crossly-webhooks-next@https://github.com/crossly-dev/crossly-webhooks-js/releases/download/v0.1.0/crossly-next-0.1.0.tgz
+npm install @crossly/nextjs
 ```
-
-and import from `crossly-webhooks-next` instead of `@crossly/next`.
 
 ```ts
 // app/api/webhooks/crossly/route.ts
-import { crosslyWebhookHandler } from '@crossly/next';
+import { crosslyWebhookHandler } from '@crossly/nextjs';
 
 export const POST = crosslyWebhookHandler({
   secret: () => process.env.CROSSLY_WEBHOOK_SECRET,

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const tarDir = resolve(process.argv[2] ?? join(root, 'packed'));
 const tarballs = readdirSync(tarDir).filter((f) => f.endsWith('.tgz')).map((f) => join(tarDir, f));
-const expected = ['express', 'fastify', 'hono', 'next', 'koa'];
+const expected = ['express', 'fastify', 'hono', 'nextjs', 'koa'];
 for (const name of expected) {
   if (!tarballs.some((t) => t.includes(`crossly-${name}-`))) throw new Error(`no tarball for @crossly/${name} in ${tarDir}`);
 }
@@ -43,7 +43,7 @@ import Koa from 'koa';
 import { crosslyWebhook as expressHook, CROSSLY_EVENT_TYPES } from '@crossly/express';
 import { crosslyWebhook as fastifyHook } from '@crossly/fastify';
 import { crosslyWebhook as honoHook } from '@crossly/hono';
-import { crosslyWebhookHandler } from '@crossly/next';
+import { crosslyWebhookHandler } from '@crossly/nextjs';
 import { crosslyWebhook as koaHook } from '@crossly/koa';
 
 const vectors = JSON.parse(readFileSync(new URL('./vectors.json', import.meta.url), 'utf8'));
